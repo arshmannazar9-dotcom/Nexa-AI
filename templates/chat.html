@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<header class="toolbar"><div><span id="aiStatus" class="status">Checking AI…</span>
+<select id="mode">{% for m in modes %}<option>{{m}}</option>{% endfor %}</select>
+<select id="model"><option>{{model}}</option></select></div>
+<div><button class="ghost" id="themeToggle" type="button">◐ Theme</button><button class="ghost" id="chatMenu" type="button">•••</button></div></header>
+<section class="chat-area" id="chatArea" data-chat="{{chat['id']}}">
+{% if not messages %}<div class="welcome"><div class="orb large"></div><h1>What can I help you with?</h1><p>Chat, learn, create and explore with Nexa AI.</p></div>{% endif %}
+<div id="messages">{% for m in messages %}
+<article class="message {{m['role']}}"><div class="role">{{'You' if m['role']=='user' else 'Nexa AI'}}</div><div class="content">{{m['content']}}</div>
+{% if m['role']=='assistant' %}<div class="actions"><button type="button" onclick="copyText(this)">Copy</button><button type="button" onclick="regenerate()">Regenerate</button></div>{% endif %}</article>
+{% endfor %}</div></section>
+<div class="composer-wrap"><div class="file-preview" id="filePreview"></div>
+<form id="composer"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Message Nexa AI…"></textarea>
+<div class="composer-tools">
+<label class="attach">＋ Attach file<input id="fileInput" type="file" accept=".pdf,.docx,.txt,.csv,.xlsx,.pptx,.png,.jpg,.jpeg,.webp" hidden></label>
+<select id="projectSelect"><option value="">No project</option>{% for p in projects %}<option value="{{p['id']}}">{{p['name']}}</option>{% endfor %}</select>
+<button type="button" class="ghost" id="voiceBtn" title="Voice input">🎙</button><button class="primary send" id="sendBtn">Send ↑</button>
+</div></form><small>AI can make mistakes. Review important information.</small></div>
+{% endblock %}
+{% block scripts %}<script>window.NEXA_CHAT={{chat['id']|tojson}};</script>{% endblock %}

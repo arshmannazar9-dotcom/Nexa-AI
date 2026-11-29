@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<section class="page"><h1>Projects & files</h1><p>Keep related work and uploaded documents together.</p>
+<form method="post" class="inline-form"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input name="name" maxlength="100" placeholder="New project name" required><button class="primary">Create project</button></form>
+<div class="cards">{% for p in projects %}<div class="panel"><h3>{{p['name']}}</h3><p>Project ID: {{p['id']}}</p><a href="{{url_for('chat_page')}}">Open chat</a></div>{% else %}<p>No projects yet.</p>{% endfor %}</div>
+<h2>Your uploaded files</h2><div id="allFiles" class="file-list"></div></section>{% endblock %}

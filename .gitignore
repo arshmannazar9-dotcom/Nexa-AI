@@ -1,0 +1,16 @@
+*.db
+uploads/*
+!.gitkeep
+.env
+__pycache__/
+
+Nexa_AI_Complete/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+app_source.txt
+final_source.txt
+frontend_source.txt
+README_UPDATE.txt

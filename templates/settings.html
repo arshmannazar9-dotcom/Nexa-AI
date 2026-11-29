@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<section class="page narrow"><h1>Settings</h1>
+<form method="post" class="settings-form"><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<label>Appearance<select name="theme"><option value="dark" {% if s['theme']=='dark' %}selected{% endif %}>Dark</option><option value="light" {% if s['theme']=='light' %}selected{% endif %}>Light</option></select></label>
+<label>Language<select name="language"><option value="English" {% if s['language']=='English' %}selected{% endif %}>English</option><option value="Urdu" {% if s['language']=='Urdu' %}selected{% endif %}>Urdu</option><option value="Roman Urdu" {% if s['language']=='Roman Urdu' %}selected{% endif %}>Roman Urdu</option></select></label>
+<label>Default Ollama model<input name="model" value="{{s['model'] or model}}" maxlength="100" placeholder="qwen2.5:1.5b"></label>
+<label>Custom instructions<textarea name="instructions" rows="5" maxlength="3000" placeholder="How should Nexa AI respond?">{{s['instructions']}}</textarea></label>
+<button class="primary">Save settings</button></form><hr><h2>Privacy & data</h2><a class="button-link" href="{{url_for('export_data')}}">Export my data</a>
+<form method="post" action="{{url_for('delete_account')}}" onsubmit="return confirm('Delete your account and local data?')"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="danger">Delete account and data</button></form>
+<p class="muted">Account deletion removes your local account, chats, projects and uploaded files.</p></section>{% endblock %}

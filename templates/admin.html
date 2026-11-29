@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<section class="page"><h1>Admin dashboard</h1><div class="cards">
+<div class="panel"><h2>{{users|length}}</h2><p>Users</p></div><div class="panel"><h2>{{total_chats}}</h2><p>Chats</p></div><div class="panel"><h2>{{total_files}}</h2><p>Files</p></div></div>
+<h2>Accounts</h2>{% for u in users %}<div class="file-row">{{u['email']}} <span>{{u['role']}}</span></div>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>Nexa AI — Intelligence. Simplified.</title>
+<link rel="icon" type="image/png" href="{{url_for('static',filename='nexa-logo.png')}}">
+<link rel="apple-touch-icon" href="{{url_for('static',filename='nexa-logo.png')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body data-theme="{{theme}}">
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="{{url_for('chat_page')}}"><img class="brand-logo" src="{{url_for('static',filename='nexa-logo.png')}}" alt="Nexa AI logo"><span><b>Nexa AI</b><small>Intelligence. Simplified.</small></span></a>
+{% if user %}
+<a class="new" href="{{url_for('chat_page')}}">＋ New chat</a>
+<input id="searchChats" placeholder="Search chats">
+<nav>
+<a href="{{url_for('projects')}}">▦ Projects & files</a>
+<a href="{{url_for('study')}}">✦ Study Centre</a>
+<a href="{{url_for('coding')}}">⌘ Coding workspace</a>
+<a href="{{url_for('research')}}">◉ Research</a>
+<a href="{{url_for('settings')}}">⚙ Settings</a>
+{% if user['role']=='admin' %}<a href="{{url_for('admin')}}">Admin</a>{% endif %}
+</nav>
+<div class="side-title">RECENT CHATS</div>
+<div id="chatList">{% for c in chats %}<a class="chat-link" href="{{url_for('chat_page',id=c['id'])}}">{{'📌 ' if c['pinned'] else ''}}{{c['title']}}</a>{% endfor %}</div>
+<div class="account">{{user['email']}}
+<form method="post" action="{{url_for('logout')}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="ghost" type="submit">Log out</button></form>
+</div>
+{% endif %}
+</aside>
+<main class="main">
+{% with messages=get_flashed_messages() %}{% for m in messages %}<div class="flash">{{m}}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main>
+</div>
+<script src="{{url_for('static',filename='app.js')}}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<section class="auth"><div class="orb large"></div>
+<h1>{{'Create your Nexa AI account' if mode=='register' else 'Welcome back'}}</h1>
+<p>Intelligence. Simplified.</p>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<input type="email" name="email" placeholder="Email address" maxlength="254" required>
+<input type="password" name="password" placeholder="Password (8+ characters)" minlength="8" maxlength="256" required>
+<button class="primary">{{'Create account' if mode=='register' else 'Sign in'}}</button>
+</form>
+<p>{% if mode=='register' %}Already have an account? <a href="{{url_for('login')}}">Sign in</a>{% else %}New here? <a href="{{url_for('register')}}">Create an account</a>{% endif %}</p>
+<small>Local account prototype. Email verification and password-reset email must be configured before public launch.</small>
+</section>{% endblock %}
